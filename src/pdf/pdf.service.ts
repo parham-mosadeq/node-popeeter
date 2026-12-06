@@ -1,57 +1,109 @@
-import { Injectable } from '@nestjs/common';
-import * as puppeteer from 'puppeteer-core';
-import * as fs from 'fs';
-import * as path from 'path';
+import { Injectable, OnModuleDestroy } from "@nestjs/common";
+import * as puppeteer from "puppeteer-core";
+import * as fs from "fs";
+import * as path from "path";
 
 @Injectable()
-export class PdfService {
-  private readonly templatesPath = path.join(__dirname, '..', '..', 'templates');
+export class PdfService implements OnModuleDestroy {
+  private readonly templatesPath = path.join(
+    __dirname,
+    "..",
+    "..",
+    "templates",
+  );
+  private browserPromise?: Promise<puppeteer.Browser>;
 
-  async generatePdf(isHeader = false, isFooter = false, paperSize: 'A4' | 'A5' = 'A4'): Promise<Buffer> {
-    const browser = await puppeteer.launch({
-      headless: true,
-      executablePath: '/usr/bin/google-chrome',
-      args: ['--no-sandbox', '--disable-setuid-sandbox'],
-    });
+  private getBrowser(): Promise<puppeteer.Browser> {
+    return (this.browserPromise ??= puppeteer.launch({
+      headless: false,
+      executablePath: "/usr/bin/google-chrome",
+      args: ["--no-sandbox", "--disable-setuid-sandbox"],
+    }));
+  }
+
+  async onModuleDestroy(): Promise<void> {
+    if (this.browserPromise) await (await this.browserPromise).close();
+  }
+
+  async generatePdf(
+    isHeader = false,
+    isFooter = false,
+    paperSize: "A4" | "A5" = "A4",
+  ): Promise<Buffer> {
+    const browser = await this.getBrowser();
     const page = await browser.newPage();
 
-    const content = fs.readFileSync(path.join(this.templatesPath, 'content.html'), 'utf-8');
-    const headerImage = fs.readFileSync(path.join(this.templatesPath, 'header.png')).toString('base64');
-    const footerHtml = fs.readFileSync(path.join(this.templatesPath, 'footer.html'), 'utf-8');
+    const content = fs.readFileSync(
+      path.join(this.templatesPath, "content.html"),
+      "utf-8",
+    );
+    const headerHtml = fs.readFileSync(
+      path.join(this.templatesPath, "header.html"),
+      "utf-8",
+    );
+    const footerHtml = fs.readFileSync(
+      path.join(this.templatesPath, "footer.html"),
+      "utf-8",
+    );
 
-    await page.setContent(content, { waitUntil: 'networkidle0' });
+    await page.setContent(content, { waitUntil: "networkidle0" });
 
-    const isA5 = paperSize === 'A5';
-    const contentMargin = isA5 ? '10mm' : '15mm';
-    const footerMargin = isA5 ? '15mm' : '17mm';
-    const headerScale = isA5 ? 0.8 : 1;
-    const headerHeight = 145 * headerScale;
-    const headerHtml = `
-      <div style="width: 100%; text-align: center;">
-        <img
-          src="data:image/png;base64,${headerImage}"
-          width="${630 * headerScale}"
-          height="${headerHeight}"
-          style="display: inline-block;"
-        />
-      </div>
-    `;
+    const isA5 = paperSize === "A5";
+    const contentMargin = isA5 ? "0mm" : "0mm";
+    const footerMargin = isA5 ? "0mm" : "0mm";
+    const letterheadTopMargin = "0mm";
+    const letterheadBottomMargin = "0mm";
+
+    if (isHeader) {
+      const headerPage = await browser.newPage();
+      await headerPage.setViewport({ width: 630, height: 822 });
+      await headerPage.setContent(headerHtml, { waitUntil: "networkidle0" });
+      await headerPage.addStyleTag({
+        content: "html, body { margin: 0 !important; padding: 0 !important; }",
+      });
+
+      const headerElement = await headerPage.$("header");
+      if (!headerElement)
+        throw new Error("templates/header.html must contain a header element");
+
+      const headerImage = Buffer.from(
+        await headerElement.screenshot(),
+      ).toString("base64");
+      await page.evaluate((image) => {
+        const letterhead = document.createElement("img");
+        letterhead.src = `data:image/png;base64,${image}`;
+        letterhead.style.cssText = `
+          position: fixed;
+          inset: 0;
+          width: 100vw;
+          height: 100vh;
+          object-fit: fill;
+          z-index: -1;
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        `;
+        document.body.prepend(letterhead);
+      }, headerImage);
+    }
 
     const pdfBuffer = await page.pdf({
       format: paperSize,
       printBackground: true,
-      displayHeaderFooter: isHeader || isFooter,
-      headerTemplate: isHeader ? headerHtml : '<span></span>',
-      footerTemplate: isFooter ? footerHtml : '<span></span>',
+      displayHeaderFooter: isFooter,
+      headerTemplate: "<span></span>",
+      footerTemplate: isFooter ? footerHtml : "<span></span>",
       margin: {
-        top: isHeader ? `${headerHeight}px` : contentMargin,
-        bottom: isFooter ? footerMargin : contentMargin,
+        top: isHeader ? letterheadTopMargin : contentMargin,
+        bottom: isHeader
+          ? letterheadBottomMargin
+          : isFooter
+            ? footerMargin
+            : contentMargin,
         right: contentMargin,
         left: contentMargin,
       },
     });
 
-    await browser.close();
     return Buffer.from(pdfBuffer);
   }
 }

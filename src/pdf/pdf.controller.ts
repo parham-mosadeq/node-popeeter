@@ -12,7 +12,7 @@ export class PdfController {
     @Body() dto: GeneratePdfDto,
     @Res() res: Response,
   ) {
-    const pdfBuffer = await this.pdfService.generatePdf(dto.isHeader, dto.isFooter);
+    const pdfBuffer = await this.pdfService.generatePdf(dto.isHeader, dto.isFooter, dto.paperSize);
     res.set({
       'Content-Type': 'application/pdf',
       'Content-Disposition': 'attachment; filename="output.pdf"',

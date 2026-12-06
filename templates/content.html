@@ -3,14 +3,107 @@
 <head>
   <meta charset="UTF-8">
   <style>
-    body { font-family: Arial, sans-serif; padding: 40px; }
-    h1 { color: #333; }
-    p { color: #666; line-height: 1.6; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Tahoma', 'Arial', sans-serif;
+      font-size: 12pt;
+      line-height: 1.8;
+      color: #2c2c2c;
+      padding: 40px 50px;
+      direction: rtl;
+      text-align: right;
+    }
+
+    h1 {
+      font-size: 22pt;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #3b82f6;
+      display: inline-block;
+    }
+
+    h2 {
+      font-size: 16pt;
+      color: #333;
+      margin: 25px 0 12px;
+    }
+
+    p {
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 15px 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+
+    th {
+      background: #3b82f6;
+      color: white;
+      padding: 10px;
+      text-align: right;
+    }
+
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    tr:nth-child(even) { background: #f9fafb; }
+
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 10pt;
+    }
+
+    blockquote {
+      border-right: 4px solid #3b82f6;
+      padding-right: 15px;
+      margin: 15px 0;
+      color: #555;
+      font-style: italic;
+    }
   </style>
 </head>
 <body>
-  <h1>Main Content</h1>
-  <p>This is the main content of the document.</p>
-  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+  <h1>عنوان سند</h1>
+
+  <p>این یک متن نمونه فارسی است که به صورت justify تنظیم شده است. متن فارسی از راست به چپ نوشته می‌شود و باید ظاهر حرفه‌ای داشته باشد.</p>
+
+  <h2>بخش اول</h2>
+  <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است.</p>
+
+  <h2>بخش دوم</h2>
+  <ul>
+    <li>آیتم اول لیست</li>
+    <li>آیتم دوم لیست</li>
+    <li>آیتم سوم لیست</li>
+  </ul>
+
+  <h2>جدول نمونه</h2>
+  <table>
+    <tr><th>ستون اول</th><th>ستون دوم</th><th>ستون سوم</th></tr>
+    <tr><td>داده ۱</td><td>داده ۲</td><td>داده ۳</td></tr>
+    <tr><td>داده ۴</td><td>داده ۵</td><td>داده ۶</td></tr>
+  </table>
+
+  <blockquote>یک نقل قول مهم در اینجا قرار می‌گیرد.</blockquote>
+
+  <p>کد نمونه: <code>print("Hello World")</code></p>
 </body>
 </html>

@@ -7,7 +7,7 @@ import * as path from 'path';
 export class PdfService {
   private readonly templatesPath = path.join(__dirname, '..', '..', 'templates');
 
-  async generatePdf(isHeader = false, isFooter = false): Promise<Buffer> {
+  async generatePdf(isHeader = false, isFooter = false, paperSize: 'A4' | 'A5' = 'A4'): Promise<Buffer> {
     const browser = await puppeteer.launch({
       headless: true,
       executablePath: '/usr/bin/google-chrome',
@@ -21,15 +21,21 @@ export class PdfService {
 
     await page.setContent(content, { waitUntil: 'networkidle0' });
 
+    const isA5 = paperSize === 'A5';
+    const contentMargin = isA5 ? '10mm' : '15mm';
+    const headerFooterMargin = isA5 ? '40px' : '50px';
+
     const pdfBuffer = await page.pdf({
-      format: 'A4',
+      format: paperSize,
       printBackground: true,
       displayHeaderFooter: isHeader || isFooter,
       headerTemplate: isHeader ? headerHtml : '',
       footerTemplate: isFooter ? footerHtml : '',
       margin: {
-        top: isHeader ? '60px' : '20px',
-        bottom: isFooter ? '60px' : '20px',
+        top: isHeader ? headerFooterMargin : contentMargin,
+        bottom: isFooter ? headerFooterMargin : contentMargin,
+        right: contentMargin,
+        left: contentMargin,
       },
     });
 

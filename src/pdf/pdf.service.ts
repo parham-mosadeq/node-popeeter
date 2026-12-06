@@ -16,24 +16,36 @@ export class PdfService {
     const page = await browser.newPage();
 
     const content = fs.readFileSync(path.join(this.templatesPath, 'content.html'), 'utf-8');
-    const headerHtml = fs.readFileSync(path.join(this.templatesPath, 'header.html'), 'utf-8');
+    const headerImage = fs.readFileSync(path.join(this.templatesPath, 'header.png')).toString('base64');
     const footerHtml = fs.readFileSync(path.join(this.templatesPath, 'footer.html'), 'utf-8');
 
     await page.setContent(content, { waitUntil: 'networkidle0' });
 
     const isA5 = paperSize === 'A5';
     const contentMargin = isA5 ? '10mm' : '15mm';
-    const headerFooterMargin = isA5 ? '40px' : '50px';
+    const footerMargin = isA5 ? '15mm' : '17mm';
+    const headerScale = isA5 ? 0.8 : 1;
+    const headerHeight = 145 * headerScale;
+    const headerHtml = `
+      <div style="width: 100%; text-align: center;">
+        <img
+          src="data:image/png;base64,${headerImage}"
+          width="${630 * headerScale}"
+          height="${headerHeight}"
+          style="display: inline-block;"
+        />
+      </div>
+    `;
 
     const pdfBuffer = await page.pdf({
       format: paperSize,
       printBackground: true,
       displayHeaderFooter: isHeader || isFooter,
-      headerTemplate: isHeader ? headerHtml : '',
-      footerTemplate: isFooter ? footerHtml : '',
+      headerTemplate: isHeader ? headerHtml : '<span></span>',
+      footerTemplate: isFooter ? footerHtml : '<span></span>',
       margin: {
-        top: isHeader ? headerFooterMargin : contentMargin,
-        bottom: isFooter ? headerFooterMargin : contentMargin,
+        top: isHeader ? `${headerHeight}px` : contentMargin,
+        bottom: isFooter ? footerMargin : contentMargin,
         right: contentMargin,
         left: contentMargin,
       },

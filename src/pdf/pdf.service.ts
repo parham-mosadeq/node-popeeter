@@ -49,12 +49,13 @@ export class PdfService implements OnModuleDestroy {
     await page.setContent(content, { waitUntil: "networkidle0" });
 
     const isA5 = paperSize === "A5";
-    const contentMargin = isA5 ? "0mm" : "0mm";
-    const footerMargin = isA5 ? "0mm" : "0mm";
-    const letterheadTopMargin = "0mm";
-    const letterheadBottomMargin = "0mm";
+    const contentMargin = isA5 ? "10mm" : "15mm";
+    const footerMargin = isA5 ? "27mm" : "34mm";
+    const headerMargin = isA5 ? "28mm" : "39mm";
+    let puppeteerHeader = "<span></span>";
+    let puppeteerFooter = "<span></span>";
 
-    if (isHeader) {
+    if (isHeader || isFooter) {
       const headerPage = await browser.newPage();
       await headerPage.setViewport({ width: 630, height: 822 });
       await headerPage.setContent(headerHtml, { waitUntil: "networkidle0" });
@@ -62,43 +63,49 @@ export class PdfService implements OnModuleDestroy {
         content: "html, body { margin: 0 !important; padding: 0 !important; }",
       });
 
-      const headerElement = await headerPage.$("header");
-      if (!headerElement)
+      if (!(await headerPage.$("header")))
         throw new Error("templates/header.html must contain a header element");
 
-      const headerImage = Buffer.from(
-        await headerElement.screenshot(),
-      ).toString("base64");
-      await page.evaluate((image) => {
-        const letterhead = document.createElement("img");
-        letterhead.src = `data:image/png;base64,${image}`;
-        letterhead.style.cssText = `
-          position: fixed;
-          inset: 0;
-          width: 100vw;
-          height: 100vh;
-          object-fit: fill;
-          z-index: -1;
-          print-color-adjust: exact;
-          -webkit-print-color-adjust: exact;
+      if (isHeader) {
+        const headerImage = Buffer.from(
+          await headerPage.screenshot({
+            clip: { x: 0, y: 0, width: 630, height: 110 },
+          }),
+        ).toString("base64");
+
+        puppeteerHeader = `
+          <div style="width: 100%; margin: 0; padding: 0;">
+            <img
+              src="data:image/png;base64,${headerImage}"
+              style="display: block; width: 100%; height: auto;"
+            />
+          </div>
         `;
-        document.body.prepend(letterhead);
-      }, headerImage);
+      }
+
+      if (isFooter) {
+        const footerImage = Buffer.from(
+          await headerPage.screenshot({
+            clip: { x: 0, y: 722, width: 630, height: 100 },
+          }),
+        ).toString("base64");
+
+        puppeteerFooter = footerHtml.replace(
+          "{{footerBackground}}",
+          `data:image/png;base64,${footerImage}`,
+        );
+      }
     }
 
     const pdfBuffer = await page.pdf({
       format: paperSize,
       printBackground: true,
-      displayHeaderFooter: isFooter,
-      headerTemplate: "<span></span>",
-      footerTemplate: isFooter ? footerHtml : "<span></span>",
+      displayHeaderFooter: isHeader || isFooter,
+      headerTemplate: puppeteerHeader,
+      footerTemplate: puppeteerFooter,
       margin: {
-        top: isHeader ? letterheadTopMargin : contentMargin,
-        bottom: isHeader
-          ? letterheadBottomMargin
-          : isFooter
-            ? footerMargin
-            : contentMargin,
+        top: isHeader ? headerMargin : contentMargin,
+        bottom: isFooter ? footerMargin : contentMargin,
         right: contentMargin,
         left: contentMargin,
       },

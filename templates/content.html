@@ -1,109 +1,212 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
-  <meta charset="UTF-8">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-    body {
-      font-family: 'Tahoma', 'Arial', sans-serif;
-      font-size: 12pt;
-      line-height: 1.8;
-      color: #2c2c2c;
-      padding: 8mm 0 0;
-      direction: rtl;
-      text-align: right;
-    }
+      body {
+        font-family: "Tahoma", "Arial", sans-serif;
+        font-size: 12pt;
+        line-height: 1.8;
+        color: #2c2c2c;
+        padding: 0;
+        direction: rtl;
+        text-align: right;
+      }
 
-    h1 {
-      font-size: 22pt;
-      color: #1a1a1a;
-      margin-bottom: 20px;
-      padding-bottom: 12px;
-      border-bottom: 2px solid #3b82f6;
-      display: inline-block;
-    }
+      h1 {
+        font-size: 22pt;
+        color: #1a1a1a;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #3b82f6;
+        display: inline-block;
+      }
 
-    h2 {
-      font-size: 16pt;
-      color: #333;
-      margin: 25px 0 12px;
-    }
+      h2 {
+        font-size: 16pt;
+        color: #333;
+        margin: 25px 0 12px;
+      }
 
-    p {
-      margin-bottom: 12px;
-      text-align: justify;
-    }
+      p {
+        margin-bottom: 12px;
+        text-align: justify;
+      }
 
-    ul, ol {
-      margin: 15px 20px;
-    }
+      ul,
+      ol {
+        margin: 15px 20px;
+      }
 
-    li {
-      margin-bottom: 8px;
-    }
+      li {
+        margin-bottom: 8px;
+      }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 20px 0;
-    }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+      }
 
-    th {
-      background: #3b82f6;
-      color: white;
-      padding: 10px;
-      text-align: right;
-    }
+      th {
+        background: #3b82f6;
+        color: white;
+        padding: 10px;
+        text-align: right;
+      }
 
-    td {
-      padding: 8px 10px;
-      border-bottom: 1px solid #e5e7eb;
-    }
+      td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #e5e7eb;
+      }
 
-    tr:nth-child(even) { background: #f9fafb; }
+      tr:nth-child(even) {
+        background: #f9fafb;
+      }
 
-    code {
-      background: #f1f5f9;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-family: 'Courier New', monospace;
-      font-size: 10pt;
-    }
+      code {
+        background: #f1f5f9;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: "Courier New", monospace;
+        font-size: 10pt;
+      }
 
-    blockquote {
-      border-right: 4px solid #3b82f6;
-      padding-right: 15px;
-      margin: 15px 0;
-      color: #555;
-      font-style: italic;
-    }
-  </style>
-</head>
-<body>
-  <h1>عنوان سند</h1>
+      blockquote {
+        border-right: 4px solid #3b82f6;
+        padding-right: 15px;
+        margin: 15px 0;
+        color: #555;
+        font-style: italic;
+      }
 
-  <p>این یک متن نمونه فارسی است که به صورت justify تنظیم شده است. متن فارسی از راست به چپ نوشته می‌شود و باید ظاهر حرفه‌ای داشته باشد.</p>
+      .page {
+        padding-top: 8mm;
+        break-after: page;
+      }
 
-  <h2>بخش اول</h2>
-  <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است.</p>
+      .page:last-child {
+        break-after: auto;
+      }
+      table,
+      blockquote {
+        break-inside: avoid;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="page">
+      <h1>عنوان سند</h1>
+      <p>
+        این یک متن نمونه فارسی است که به صورت justify تنظیم شده است. متن فارسی
+        از راست به چپ نوشته می‌شود و باید ظاهر حرفه‌ای داشته باشد.
+      </p>
 
-  <h2>بخش دوم</h2>
-  <ul>
-    <li>آیتم اول لیست</li>
-    <li>آیتم دوم لیست</li>
-    <li>آیتم سوم لیست</li>
-  </ul>
+      <h2>بخش اول</h2>
+      <p>
+        لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده
+        از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و
+        سطرآنچنان که لازم است.
+      </p>
 
-  <h2>جدول نمونه</h2>
-  <table>
-    <tr><th>ستون اول</th><th>ستون دوم</th><th>ستون سوم</th></tr>
-    <tr><td>داده ۱</td><td>داده ۲</td><td>داده ۳</td></tr>
-    <tr><td>داده ۴</td><td>داده ۵</td><td>داده ۶</td></tr>
-  </table>
+      <h2>بخش دوم</h2>
+      <ul>
+        <li>آیتم اول لیست</li>
+        <li>آیتم دوم لیست</li>
+        <li>آیتم سوم لیست</li>
+      </ul>
 
-  <blockquote>یک نقل قول مهم در اینجا قرار می‌گیرد.</blockquote>
+      <h2>جدول نمونه</h2>
+      <table>
+        <tr>
+          <th>ستون اول</th>
+          <th>ستون دوم</th>
+          <th>ستون سوم</th>
+        </tr>
+        <tr>
+          <td>داده ۱</td>
+          <td>داده ۲</td>
+          <td>داده ۳</td>
+        </tr>
+        <tr>
+          <td>داده ۴</td>
+          <td>داده ۵</td>
+          <td>داده ۶</td>
+        </tr>
+      </table>
+    </section>
 
-  <p>کد نمونه: <code>print("Hello World")</code></p>
-</body>
+    <section class="page">
+      <h1>گزارش عملکرد</h1>
+      <p>
+        این صفحه برای بررسی تکرار صحیح سربرگ و پابرگ در اسناد چندصفحه‌ای ایجاد
+        شده است. تمامی فاصله‌ها باید در هر صفحه یکسان باقی بمانند.
+      </p>
+
+      <h2>خلاصه فعالیت‌ها</h2>
+      <p>
+        در این دوره مجموعه‌ای از فعالیت‌های اجرایی، فنی و پشتیبانی انجام شده
+        است. نتایج ثبت‌شده برای تهیه گزارش نهایی و تصمیم‌گیری‌های بعدی مورد
+        استفاده قرار می‌گیرند.
+      </p>
+
+      <table>
+        <tr>
+          <th>فعالیت</th>
+          <th>وضعیت</th>
+          <th>درصد پیشرفت</th>
+        </tr>
+        <tr>
+          <td>طراحی اولیه</td>
+          <td>تکمیل‌شده</td>
+          <td>۱۰۰٪</td>
+        </tr>
+        <tr>
+          <td>پیاده‌سازی</td>
+          <td>در حال انجام</td>
+          <td>۷۵٪</td>
+        </tr>
+        <tr>
+          <td>آزمون نهایی</td>
+          <td>برنامه‌ریزی‌شده</td>
+          <td>۳۰٪</td>
+        </tr>
+      </table>
+
+      <blockquote>
+        کیفیت خروجی نهایی به هماهنگی درست محتوا، سربرگ و پابرگ وابسته است.
+      </blockquote>
+    </section>
+
+    <section class="page">
+      <h1>جمع‌بندی نهایی</h1>
+      <p>
+        در صفحه پایانی، موارد مهم و اقدامات بعدی نمایش داده می‌شوند. شماره صفحه
+        و اطلاعات پابرگ باید با صفحات قبلی هماهنگ باشند.
+      </p>
+
+      <h2>اقدامات بعدی</h2>
+      <ol>
+        <li>بررسی خروجی PDF در اندازه A4</li>
+        <li>بررسی خروجی PDF در اندازه A5</li>
+        <li>کنترل فاصله محتوا از سربرگ</li>
+        <li>کنترل تکرار پابرگ و شماره صفحات</li>
+      </ol>
+
+      <h2>توضیحات تکمیلی</h2>
+      <p>
+        این ساختار امکان آزمایش اسناد واقعی با چند صفحه را فراهم می‌کند. در صورت
+        افزایش حجم محتوا، Chromium به شکل خودکار صفحات بیشتری ایجاد خواهد کرد.
+      </p>
+
+      <blockquote>پایان گزارش نمونه سه‌صفحه‌ای</blockquote>
+      <p>کد نمونه: <code>print("PDF generated successfully")</code></p>
+    </section>
+  </body>
 </html>
